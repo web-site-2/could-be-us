@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>نوّر نجومنا</title>
+<meta name="claude:search" content="A romantic Arabic night-sky page. Enter a name, light ten stars to read messages, and watch them join into a golden heart. Navy to purple gradient with gold accents.">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#f8ca6b;--cream:#fdf3e1;color-scheme:dark;box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+html{min-height:100%;background:linear-gradient(#0e0e23 0,#19143a 35%,#231545 60%,#5c295c 100%) #0e0e23}
+body{color:var(--cream);font-family:"Geeza Pro","Noto Naskh Arabic",serif;text-align:center}
+main{max-width:430px;margin:auto;min-height:100vh;overflow:hidden}
+section{animation:in .9s ease both}
+.out{opacity:0;transition:opacity .5s}
+[hidden]{display:none!important}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+h1{font-weight:400;font-size:33px;line-height:1.65;padding-top:34px}
+#moon{display:block;width:70px;margin:30px auto 50px;filter:drop-shadow(0 0 12px #f8ca6b55)}
+input,button{font:inherit;font-size:18px;height:53px;border-radius:30px}
+input{display:block;width:222px;margin:0 auto 12px;border:2px solid var(--gold);background:#fff;color:#1b1538;text-align:center}
+button{border:0;background:var(--gold);color:#241546;padding:0 28px;cursor:pointer;transition:transform .2s,box-shadow .2s}
+button:hover{box-shadow:0 0 18px #f8ca6b77}button:active{transform:scale(.95)}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+input.bad{animation:shake .3s 2}@keyframes shake{50%{transform:translateX(8px)}}
+h2{font-weight:400;font-size:29px;padding-top:48px}
+#count{font:17px -apple-system,sans-serif;margin-top:18px;height:60px;padding-top:4px}
+svg.sky{display:block;width:100%;overflow:visible}
+.star{cursor:pointer;outline:0}
+.star path{fill:#4b4263;transition:fill .5s,filter .5s;transform-box:fill-box;transform-origin:center}
+.star:focus-visible circle{stroke:#fff}
+.on{cursor:default}
+.on path{fill:var(--gold);animation:pop .6s,glow 2.4s .6s ease-in-out infinite}
+@keyframes pop{50%{transform:scale(1.5)}}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 2px #f8ca6b88)}50%{filter:drop-shadow(0 0 7px #f8ca6b)}}
+#fill{fill:#571540;opacity:0;transition:opacity 1.2s}
+#line{fill:none;stroke:var(--gold);stroke-width:2.2;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:0;transition:stroke-dashoffset 2.4s ease-in-out;filter:drop-shadow(0 0 4px #f8ca6b)}
+.done #fill{opacity:.85}.done #line{opacity:1;stroke-dashoffset:0}
+#msg{font-size:19px;line-height:1.8;min-height:70px;padding:42px 24px 0}
+#msg span{display:block;animation:in .8s both}
+#final{padding:40px 16px 48px}
+#final h3{font-weight:400;font-size:33px;line-height:1.65}
+#final p{font-size:17px;margin:24px 0}
+#final button{margin:0 5px;min-width:76px}
+#yes{font-size:30px;line-height:1.8;padding-top:10px;animation:in 1s both}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<section id="start">
+  <h1>في سما معمولة<br>لينا إحنا الاتنين</h1>
+  <svg id="moon" viewBox="0 0 72 72" aria-hidden="true"><defs><linearGradient id="m" x2="1" y2="1"><stop stop-color="#ffe48a"/><stop offset="1" stop-color="#e5a91f"/></linearGradient></defs><path fill="url(#m)" d="M48 3C66 12 74 34 64 52C52 72 20 74 4 55C24 62 45 53 52 38C58 25 56 12 48 3Z"/></svg>
+  <form id="f" novalidate>
+    <input id="name" maxlength="40" placeholder="اكتب الباسورد" aria-label="اكتب الباسورد" autocomplete="off">
+    <button>افتح السما</button>
+  </form>
+</section>
+<section id="skyview" hidden>
+  <h2>نوّر نجومنا</h2>
+  <div id="count" aria-live="polite">0 من 10</div>
+  <svg class="sky" viewBox="0 180 472 350"><path id="fill"/><path id="line" pathLength="1"/><g id="stars"></g></svg>
+  <div id="msg" aria-live="polite"><span>دوس على أي نجمة</span></div>
+  <div id="final" hidden>
+    <h3>من بين كل النجوم،<br>اخترتك أنت ❤️</h3>
+    <div id="ask"><p>سنة 2027 لينا سوا؟</p><button>أكيد</button> <button>طبعًا</button></div>
+    <div id="yes" aria-live="polite" hidden></div>
+  </div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const pts=[[236,256],[296,206],[375,216],[411,296],[342,402],[236,502],[130,402],[61,296],[96,216],[176,206]];
+const msgs=["ربنا يخليك ليا يا نونو قلبي ❤️","وعد مني هنجح وهتولعلي الصواريخ وهفرحك بيا","وتفضل أحلى حاجة في اليوم من ساعة ما عرفتك.","مهما كنا بنتخانق هفضل أحبك","وتفضل تخاف عليا وعلى دروسي وتشجعني أنجح.","وأفضل نونتك وقطتك المشمشية وقلبك وروحك","وأوعدك إنك هتفضل أغلى حد في حياتي ومش هتغير عليك أبداً.","وعمري ما أبعد عنك مهما حصل","وتفضل تعمل مواقف كيوت وتسمع كلامي، وتفضل صاحبي وأفضل أقرب حد ليك العمر كله","يارب نفضل كويسين مع بعض ومتنخانقش أبداً، وتفضل غير أي اتنين. واعرف إنك أكتر حد بحس إني مبسوطة معاه، وأكتر حد بحس معاه بالاطمئنان والأمان ❤️"];
+let count=0;
+const PASS="4👼🐆🏇";
+// يتجاهل لون البشرة والمسافات والرموز المخفية اللي بيضيفها الكيبورد
+const clean=t=>t.replace(/[\s\u200d\u200e\u200f\ufe0f\u2640\u2642]|\p{Emoji_Modifier}/gu,"").replace(/[٤۴]/g,"4");
+const d="M"+pts.join("L")+"Z";
+$("fill").setAttribute("d",d);$("line").setAttribute("d",d);
+const shape=[0,1,2,3,4,5,6,7,8,9].map(i=>{const a=-Math.PI/2+i*Math.PI/5,r=i%2?8.5:21;return(r*Math.cos(a)).toFixed(1)+","+(r*Math.sin(a)).toFixed(1)}).join("L");
+pts.forEach(([x,y],i)=>{
+  const g=document.createElementNS("http://www.w3.org/2000/svg","g");
+  g.setAttribute("class","star");g.setAttribute("transform",`translate(${x} ${y})`);
+  g.setAttribute("tabindex","0");g.setAttribute("role","button");g.setAttribute("aria-label","نجمة "+(i+1));
+  g.innerHTML=`<circle r="32" fill="transparent"/><path d="M${shape}Z"/>`;
+  const light=()=>{
+    if(g.classList.contains("on"))return;
+    g.classList.add("on");g.setAttribute("aria-disabled","true");
+    $("count").textContent=`${++count} من 10`;
+    const s=document.createElement("span");s.textContent=msgs[count-1];$("msg").replaceChildren(s);
+    if(count===10)finish();
+  };
+  g.onclick=light;
+  g.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();light()}};
+  $("stars").append(g);
+});
+function finish(){
+  setTimeout(()=>$("skyview").classList.add("done"),300);
+  setTimeout(()=>{$("final").hidden=false;$("final").style.animation="in 1.2s both";
+    setTimeout(()=>$("final").scrollIntoView({behavior:"smooth",block:"end"}),6000)},2900);
+}
+$("f").onsubmit=e=>{
+  e.preventDefault();
+  if(clean($("name").value)!==PASS){$("name").classList.remove("bad");void $("name").offsetWidth;$("name").classList.add("bad");$("name").focus();return}
+  $("name").blur();$("start").classList.add("out");
+  setTimeout(()=>{$("start").hidden=true;$("skyview").hidden=false;scrollTo(0,0)},500);
+};
+$("ask").querySelectorAll("button").forEach(b=>b.onclick=()=>{
+  $("ask").hidden=true;$("yes").hidden=false;
+  $("yes").textContent="كل سنة وإحنا سوا ❤️";
+});
+</script>
+</body>
+</html>
